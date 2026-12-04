@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/icon-32.png">
+<title>Court Dates demo</title>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body class="desk">
+<header class="top">
+  <h1>Court Dates</h1>
+  <div class="right">
+    <span class="demo-tag">Demo. Not a court system. All cases are fictional.</span>
+    <label>Phone style
+      <select id="skin">
+        <option value="apple">Apple</option>
+        <option value="google">Google</option>
+      </select>
+    </label>
+    <button class="btn small-btn" id="phoneBtn" type="button">Open on a real phone</button>
+    <a id="listLink" href="#" target="_blank" rel="noopener">Court lists</a>
+    <a id="reportLink" href="#" target="_blank" rel="noopener">Run report</a>
+    <a id="aboutLink" href="#" target="_blank" rel="noopener">About this demo</a>
+  </div>
+</header>
+<ol class="steps" id="steps" aria-label="Things to try">
+  <li data-step="published">Confirm each field of a direction, then publish.</li>
+  <li data-step="delivered">Watch both phones update.</li>
+  <li data-step="disrupted">Stop the calendar service, or untick "Connected" under a phone.</li>
+  <li data-step="missed">Publish another and see who misses it.</li>
+  <li data-step="recovered">Restore or reconnect, then read the delivery log.</li>
+</ol>
+<div class="desk-grid">
+  <section class="desk-judge" aria-labelledby="hJudge">
+    <h2 class="frame-h" id="hJudge">Judge's desk</h2>
+    <iframe class="embed" id="judge" title="Judge's desk"></iframe>
+  </section>
+  <aside class="desk-side" aria-label="Lawyers' phones and the calendar service">
+    <div class="svc">
+      <span>Calendar service <b class="pill" id="svcState">Checking</b></span>
+      <span id="svcMatch" role="status"></span>
+      <button class="btn danger small-btn" id="svcToggle" type="button">Stop calendar service</button>
+      <a href="#hStatus">Delivery log</a>
+    </div>
+    <div class="desk-phones">
+      <div class="phone">
+        <span class="label">Lawyer A <span class="muted">civil, criminal, family</span></span>
+        <iframe id="phoneA" title="Lawyer A's calendar"></iframe>
+        <label class="check"><input type="checkbox" checked data-phone="phoneA"> Connected</label>
+      </div>
+      <div class="phone">
+        <span class="label">Lawyer B <span class="muted">civil, family</span></span>
+        <iframe id="phoneB" title="Lawyer B's calendar"></iframe>
+        <label class="check"><input type="checkbox" checked data-phone="phoneB"> Connected</label>
+      </div>
+    </div>
+  </aside>
+</div>
+<section class="desk-status" aria-labelledby="hStatus">
+  <h2 class="frame-h" id="hStatus">Service status</h2>
+  <iframe class="embed" id="status" title="Service status"></iframe>
+</section>
+<dialog class="modal" id="phoneDialog" aria-labelledby="phoneTitle">
+  <h2 id="phoneTitle">Open on a real phone</h2>
+  <p>Scan this with a phone camera, or type the link. The phone joins this same demo, so it updates when you publish.</p>
+  <div class="qr" id="qr" role="img" aria-label="QR code for the phone link"></div>
+  <p class="small"><a id="phoneLink" href="#"></a></p>
+  <p class="small muted" id="phoneNote"></p>
+  <div class="inline"><button class="btn primary" id="phoneClose" type="button">Done</button></div>
+</dialog>
+<script src="/assets/common.js"></script>
+<script src="/assets/qr.js"></script>
+<script src="/assets/desk.js"></script>
+</body>
+</html>

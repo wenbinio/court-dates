@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/icon-32.png">
+<title>Court Dates demo: service status</title>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body class="page">
+<header class="top" id="top">
+  <h1>Service status</h1>
+  <div class="right"><span class="demo-tag">Demo. Not a court system.</span></div>
+</header>
+<main class="pad">
+  <section>
+    <div class="status-row">
+      <div><span class="small muted">Court record</span><span class="pill" id="court">Checking</span></div>
+      <div><span class="small muted">Calendar service</span><span class="pill" id="calendar">Checking</span></div>
+      <button class="btn danger" id="outage" type="button">Stop calendar service</button>
+    </div>
+    <p class="error" id="error" role="alert" hidden></p>
+  </section>
+  <section>
+    <h2 class="h">Do calendars match the record?</h2>
+    <p class="headline" id="matchLine" role="status">Checking.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Lawyer</th><th>Page</th><th>Last check-in</th><th>Matches record?</th></tr></thead>
+      <tbody id="calendars"></tbody>
+    </table></div>
+    <p class="small muted gap">Every 5 seconds, each page sends a fingerprint of its dates. If it matches the court record's, the dates match.</p>
+  </section>
+  <section>
+    <h2 class="h">Delivery log</h2>
+    <p class="headline" id="statsLine">Nothing published yet.</p>
+    <p class="small muted">Time from publishing to each page confirming the update.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>No.</th><th>Update</th><th>Published</th><th>Lawyer A</th><th>Lawyer B</th></tr></thead>
+      <tbody id="log"><tr><td colspan="5" class="muted">Nothing published yet.</td></tr></tbody>
+    </table></div>
+    <div class="inline gap">
+      <button class="btn" id="speed" type="button">Speed test (10 updates)</button>
+      <a class="btn link" id="csv" href="#">Download CSV</a>
+      <button class="btn" id="reset" type="button">Reset demo</button>
+      <span class="small muted" id="speedLine" role="status"></span>
+    </div>
+  </section>
+</main>
+<script src="/assets/common.js"></script>
+<script src="/assets/status.js"></script>
+</body>
+</html>

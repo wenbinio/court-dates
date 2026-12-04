@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: court-dates-demo
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    numInstances: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # The host's proxy passes each visitor's address; count the request limit per visitor.
+      - key: TRUST_PROXY
+        value: "1"

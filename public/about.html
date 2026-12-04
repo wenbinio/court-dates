@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/icon-32.png">
+<title>Court Dates demo: about</title>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body class="page">
+<header class="top">
+  <h1>About this demo</h1>
+  <div class="right"><a href="./">Back to the demo</a></div>
+</header>
+<main class="pad prose">
+
+<section>
+  <p class="lead">Court Dates is a proof of concept. It shows one way to stop the parties to a case holding different dates for the same hearing or deadline.</p>
+  <p>It is not a court system. Every case, party and case number in it is fictional, and it has no connection to eLitigation, ICMS, iFAMS or Singpass.</p>
+</section>
+
+<section>
+  <h2>The idea</h2>
+  <ol>
+    <li><b>Capture.</b> Fixed patterns read a direction from an order or a transcript and propose its event, date or period, and party. No AI model is involved, so the same words always give the same fields.</li>
+    <li><b>Confirm.</b> The judicial officer sees each field beside the words it came from, and confirms or corrects it.</li>
+    <li><b>Count.</b> One rule, cited to its source, turns a period into a date and shows every day it counted or skipped.</li>
+    <li><b>Deliver.</b> The confirmed date goes to every lawyer on that case at once. Each lawyer's page keeps checking that it still matches, and says so plainly when it cannot.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>The five tests</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Test</th><th>What the demo shows</th><th>What it does not show</th></tr></thead>
+    <tbody>
+      <tr><td><b>Accuracy.</b> Does every party's calendar show the same date?</td><td>Every lawyer page is drawn from the one court record. Every 5 seconds each page sends a fingerprint of the dates on its screen, and the status page reports whether it equals the record's.</td><td>That the record itself is right. The confirm step exists for that, and a person does it.</td></tr>
+      <tr><td><b>Speed.</b> Do updates arrive within minutes?</td><td>The delivery log times each update from publication to the lawyer's page confirming it shows it. A speed test sends ten in a row.</td><td>Delivery into Google, Outlook or Apple Calendar. Those apps refresh a subscribed feed every few hours, which is why the live page exists.</td></tr>
+      <tr><td><b>Failures.</b> When delivery fails, how soon does the user know?</td><td>A page that hears the service is down says so within 5 seconds. A page that hears nothing says so after 15 seconds. The log marks an update that did not arrive.</td><td>A real outage. This one is a switch inside one program; a real service would host the status page separately.</td></tr>
+      <tr><td><b>Fit.</b> Does it work inside existing practice tools?</td><td>Each lawyer has a standard calendar feed link.</td><td>Any practice-management system. None was tested.</td></tr>
+      <tr><td><b>Deadlines.</b> Are fewer missed?</td><td>Nothing.</td><td>This needs real firms and time. A demo cannot measure it.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>The design, step by step</h2>
+  <p>The numbered steps are those of the sequence diagram in the Foundation Note.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Step</th><th>In the design</th><th>In this demo</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Direction given, written or oral</td><td>Four sample directions, and "Add a direction" for your own words</td></tr>
+      <tr><td>2</td><td>Extract event, date or trigger, and party</td><td>Pattern rules; the pattern that matched is named on each direction</td></tr>
+      <tr><td>3</td><td>Pre-filled fields with the source</td><td>The source words are highlighted. There is no audio.</td></tr>
+      <tr><td>4</td><td>Confirm or correct each field</td><td>Confirm and Edit on every field; nothing publishes until all are confirmed</td></tr>
+      <tr><td>5</td><td>Write the confirmed direction</td><td>Publish, with an audit trail of who did what</td></tr>
+      <tr><td>6</td><td>Compute the date by a published rule</td><td>The counting engine, with each day shown. A deadline that runs from service waits until service is recorded.</td></tr>
+      <tr><td>7</td><td>Publish the event</td><td>The calendar service takes it from the court record</td></tr>
+      <tr><td>8</td><td>Push to the calendar of choice; alert if urgent</td><td>Live push to open lawyer pages, an on-screen alert, optional browser alerts, and a feed link. There is no SMS.</td></tr>
+      <tr><td>9 to 12</td><td>Heartbeat, check against the record, update the last-confirmed time</td><td>Every 5 seconds. The page shows "Updated just now" and each date shows when it was last checked.</td></tr>
+      <tr><td>13</td><td>Show an error and a stale warning</td><td>"Not updated since 10:42. Check the court record."</td></tr>
+      <tr><td>14 and 15</td><td>Post an outage; all parties see it</td><td>The status page shows the calendar service down, and every lawyer page says "Calendar service is down. Dates may be out of date."</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Real and stand-in</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Part</th><th>Here</th></tr></thead>
+    <tbody>
+      <tr><td>Reading directions, counting, publishing, live push, heartbeat, warnings, delivery log, calendar feed</td><td>Real and working</td></tr>
+      <tr><td>The court record</td><td>A stand-in held in this program's memory, with fictional cases</td></tr>
+      <tr><td>Courtroom transcription</td><td>A stand-in: typed transcript excerpts</td></tr>
+      <tr><td>Singpass sign-in</td><td>A stand-in: a role picker</td></tr>
+      <tr><td>The outage</td><td>A switch, not a real failure</td></tr>
+      <tr><td>Today's date</td><td>Fixed at Monday 7 December 2026, so the examples repeat</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Where the rules come from</h2>
+  <ul>
+    <li><b>Civil.</b> <a href="https://sso.agc.gov.sg/SL/SCJA1969-S914-2021" target="_blank" rel="noopener">Rules of Court 2021</a>, O. 3 r. 3 and O. 1 r. 3(1).</li>
+    <li><b>Family.</b> <a href="https://sso.agc.gov.sg/SL/FJA2014-S720-2024" target="_blank" rel="noopener">Family Justice (General) Rules 2024</a>, P. 1 r. 6 and P. 1 r. 3(1).</li>
+    <li><b>Criminal.</b> <a href="https://sso.agc.gov.sg/Act/IA1965?ProvIds=pr50-" target="_blank" rel="noopener">Interpretation Act 1965</a>, s. 50. The Criminal Procedure Code 2010 and the Criminal Procedure Rules 2018 have no general rule for counting time, so this one applies. It is written for periods set by written law; the demo counts periods in court directions the same way, and the judge confirms each date. Section 50 does not define a working day, so a period in working days is not counted; the judge enters the date instead.</li>
+    <li><b>Public holidays.</b> Government Gazette Notifications No. 2258 (2026) and No. 3467 (2027). A holiday on a Sunday makes the Monday a holiday (Holidays Act 1998, s 4(2)).</li>
+  </ul>
+  <p>The civil and family rules work the same way on three points. The day the period runs from is not counted. A period of 6 days or less skips Saturdays, Sundays and public holidays. A longer period counts every day, and if its last day is a non-court day, the step is in time on the next working day.</p>
+  <p>The criminal rule differs on one point: Saturdays count. Only Sundays and public holidays are skipped in a short period, and only they move a last day forward. Fourteen days from Friday 11 December 2026 ends on Christmas Day, so the step is due on Saturday 26 December; under the civil rules it would be Monday 28 December.</p>
+  <p class="muted">The rules are paraphrased from the text on Singapore Statutes Online as read on 29 November 2026 (civil and family) and 3 December 2026 (criminal). Check the source before relying on any date.</p>
+</section>
+
+</main>
+</body>
+</html>

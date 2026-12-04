@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Court Dates">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/icon-32.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<title>Court Dates demo: my calendar</title>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body class="lawyer">
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<header class="l-nav">
+  <div class="l-month">
+    <button class="plain icon" id="prevMonth" type="button" aria-label="Previous month" hidden>
+      <svg aria-hidden="true" width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10l8 8"/></svg>
+    </button>
+    <h1 id="month"></h1>
+    <button class="plain icon" id="nextMonth" type="button" aria-label="Next month" hidden>
+      <svg aria-hidden="true" width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l8 8-8 8"/></svg>
+    </button>
+  </div>
+  <div class="seg" role="group" aria-label="View">
+    <button id="viewList" type="button" aria-pressed="true">List</button>
+    <button id="viewMonth" type="button" aria-pressed="false">Month</button>
+  </div>
+</header>
+<p class="banner" id="banner" role="alert" hidden></p>
+<button class="next" id="next" type="button" hidden></button>
+<div class="week" id="week" aria-hidden="true"></div>
+<p class="today-line" id="todayLine"></p>
+<section id="monthView" aria-label="Month" hidden>
+  <div class="grid-head" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+  <div class="grid" id="grid"></div>
+  <p class="small muted month-note" id="monthNote" hidden></p>
+  <h2 class="day-h" id="dayHead"></h2>
+  <div id="dayList"></div>
+</section>
+<main id="list"><p class="empty">Loading.</p></main>
+<footer class="l-foot">
+  <p class="sync" id="sync">Connecting.</p>
+  <nav class="toolbar" aria-label="Calendar">
+    <button class="plain" id="btnToday" type="button">Today</button>
+    <button class="plain" id="btnCalendars" type="button">Calendars</button>
+    <button class="plain" id="btnInbox" type="button">Inbox</button>
+  </nav>
+</footer>
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet-head">
+    <h2 id="sheetTitle"></h2>
+    <button class="plain" id="sheetClose" type="button">Done</button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</dialog>
+<script src="/assets/common.js"></script>
+<script src="/assets/lawyer.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules/
+.claude/
+*.log
+
+# Coursework drafts and working files stay out of the repository
+*.docx
+~$*
+paper-figures/
+paper-plan.md
+docs/superpowers/
+/*.png

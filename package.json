@@ -1,0 +1,14 @@
+{
+  "name": "court-dates",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Proof of concept: judge-confirmed court dates pushed live to every party's calendar.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
